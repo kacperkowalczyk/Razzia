@@ -11,17 +11,23 @@ import { QUESTION_REFINEMENTS } from "@razzia/common/validators/questions"
 import { multiOptionsValidator } from "@razzia/common/validators/questions/choice"
 import { estimationOptionsValidator } from "@razzia/common/validators/questions/estimation"
 
+const mediaUrlValidator = z
+  .string("errors:quizz.invalidMediaUrl")
+  .refine(
+    (url) => url.startsWith(MEDIA_URL_PREFIX) || z.url().safeParse(url).success,
+    "errors:quizz.invalidMediaUrl",
+  )
+
 export const questionMediaValidator = z.object({
   type: z
     .enum([MEDIA_TYPES.IMAGE, MEDIA_TYPES.VIDEO, MEDIA_TYPES.AUDIO])
     .optional(),
-  url: z
-    .string("errors:quizz.invalidMediaUrl")
-    .refine(
-      (url) =>
-        url.startsWith(MEDIA_URL_PREFIX) || z.url().safeParse(url).success,
-      "errors:quizz.invalidMediaUrl",
-    ),
+  url: mediaUrlValidator,
+})
+
+export const quizzMusicValidator = z.object({
+  lobby: mediaUrlValidator.optional(),
+  answers: mediaUrlValidator.optional(),
 })
 
 export const mediaUploadValidator = z.object({
@@ -61,6 +67,7 @@ export const quizzValidator = z
   .object({
     gameMode: z.enum(QUIZZ_MODES),
     subject: z.string().min(1, "errors:quizz.subjectEmpty"),
+    music: quizzMusicValidator.optional(),
     questions: z.array(questionValidator).min(1, "errors:quizz.noQuestions"),
   })
   .superRefine((quizz, ctx) => {

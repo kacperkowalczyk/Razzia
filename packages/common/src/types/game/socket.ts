@@ -10,6 +10,7 @@ import type {
   GameUpdateQuestion,
   Player,
   QuizzMode,
+  QuizzMusic,
 } from "@razzia/common/types/game"
 import type { Status, StatusDataMap } from "@razzia/common/types/game/status"
 import type { clientEventValidators } from "@razzia/common/validators/socket"
@@ -74,6 +75,7 @@ export interface ServerToClientEvents {
     inviteCode: string
     settings: GameSettings
     locked: boolean
+    music: QuizzMusic
     status: { name: Status; data: StatusDataMap[Status] }
     players: Player[]
     currentQuestion: GameUpdateQuestion | null

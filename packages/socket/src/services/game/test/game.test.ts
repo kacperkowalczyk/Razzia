@@ -718,6 +718,32 @@ describe("reconnection", () => {
     expect(status("alice-new")?.data).toMatchObject({ correct: true })
   })
 
+  it("sends the quizz music to the manager on reconnect", () => {
+    const music = { lobby: "/media/lobby.mp3", answers: "/media/answers.mp3" }
+    const { game, createSocket, lastEvent } = setup({
+      ...createQuizz([createQuestion()]),
+      music,
+    })
+
+    game.reconnect(createSocket("manager-tab-2", MANAGER))
+
+    expect(
+      lastEvent("manager-tab-2", EVENTS.MANAGER.SUCCESS_RECONNECT)?.data,
+    ).toMatchObject({ music })
+  })
+
+  it("sends empty music when the quizz has none", () => {
+    const { game, createSocket, lastEvent } = setup(
+      createQuizz([createQuestion()]),
+    )
+
+    game.reconnect(createSocket("manager-tab-2", MANAGER))
+
+    expect(
+      lastEvent("manager-tab-2", EVENTS.MANAGER.SUCCESS_RECONNECT)?.data,
+    ).toMatchObject({ music: {} })
+  })
+
   it("hands the game over to the latest manager connection", () => {
     const { game, createSocket, lastEvent, disconnected } = setup(
       createQuizz([createQuestion()]),

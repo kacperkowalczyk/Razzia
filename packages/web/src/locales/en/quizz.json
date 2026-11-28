@@ -103,5 +103,16 @@
   },
   "addAnswer": "Add answer",
   "removeAnswer": "Remove answer",
-  "markCorrect": "Mark {{label}} as correct"
+  "markCorrect": "Mark {{label}} as correct",
+  "music": {
+    "title": "Music",
+    "dialogTitle": "Quiz music",
+    "lobby": "Lobby music",
+    "lobbyHint": "Loops on the host screen while players join, until the game starts. Leave empty for silence.",
+    "answers": "Answer music",
+    "answersHint": "Loops on the host screen while players answer. Leave empty to use the default track.",
+    "none": "No music",
+    "defaultTrack": "Default track",
+    "remove": "Remove music"
+  }
 }

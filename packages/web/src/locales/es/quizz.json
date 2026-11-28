@@ -103,5 +103,16 @@
   },
   "addAnswer": "Añadir respuesta",
   "removeAnswer": "Quitar respuesta",
-  "markCorrect": "Marcar {{label}} como correcta"
+  "markCorrect": "Marcar {{label}} como correcta",
+  "music": {
+    "title": "Música",
+    "dialogTitle": "Música del cuestionario",
+    "lobby": "Música de la sala de espera",
+    "lobbyHint": "Se repite en la pantalla del anfitrión mientras se unen los jugadores, hasta que empieza la partida. Déjalo vacío para no poner música.",
+    "answers": "Música de respuestas",
+    "answersHint": "Se repite en la pantalla del anfitrión mientras los jugadores responden. Déjalo vacío para usar la pista predeterminada.",
+    "none": "Sin música",
+    "defaultTrack": "Pista predeterminada",
+    "remove": "Quitar música"
+  }
 }

@@ -28,7 +28,10 @@ const nextMusicState = (
   return false
 }
 
-export const useAnswersMusic = (status: Status<StatusDataMap> | null) => {
+export const useAnswersMusic = (
+  status: Status<StatusDataMap> | null,
+  src: string = SFX.ANSWERS.MUSIC,
+) => {
   const [trackedStatus, setTrackedStatus] = useState(status)
   const [isPlaying, setIsPlaying] = useState(() =>
     nextMusicState(status, false),
@@ -39,7 +42,7 @@ export const useAnswersMusic = (status: Status<StatusDataMap> | null) => {
     setIsPlaying(nextMusicState(status, isPlaying))
   }
 
-  const [playMusic, { stop: stopMusic }] = useSound(SFX.ANSWERS.MUSIC, {
+  const [playMusic, { stop: stopMusic }] = useSound(src, {
     volume: 0.2,
     interrupt: true,
     loop: true,

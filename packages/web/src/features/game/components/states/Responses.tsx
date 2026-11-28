@@ -4,6 +4,7 @@ import useSound from "use-sound"
 import type { ManagerStatusDataMap } from "@razzia/common/types/game/status"
 import AnswerButton from "@razzia/web/features/game/components/AnswerButton"
 import AnswerNote from "@razzia/web/features/game/components/AnswerNote"
+import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import {
   ANSWERS_COLORS,
   ANSWERS_LABELS,
@@ -21,12 +22,15 @@ const Responses = ({ data }: Props) => {
   const { ResponsesComponent } = QUESTION_REGISTRY[type]
   const percentages = calculatePercentages(responses)
   const [isMusicPlaying, setIsMusicPlaying] = useState(false)
+  const answersMusic = useManagerStore(
+    (state) => state.music.answers ?? SFX.ANSWERS.MUSIC,
+  )
 
   const [sfxResults] = useSound(SFX.RESULTS_SOUND, {
     volume: 0.2,
   })
 
-  const [playMusic, { stop: stopMusic }] = useSound(SFX.ANSWERS.MUSIC, {
+  const [playMusic, { stop: stopMusic }] = useSound(answersMusic, {
     volume: 0.2,
     onplay: () => {
       setIsMusicPlaying(true)

@@ -11,6 +11,7 @@ import {
   useSocket,
 } from "@razzia/web/features/game/contexts/socket-context"
 import { useAnswersMusic } from "@razzia/web/features/game/hooks/useAnswersMusic"
+import { useLobbyMusic } from "@razzia/web/features/game/hooks/useLobbyMusic"
 import { useSocketConnection } from "@razzia/web/features/game/hooks/useSocketConnection"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { useQuestionStore } from "@razzia/web/features/game/stores/question"
@@ -24,12 +25,14 @@ const ManagerGamePage = () => {
   const navigate = useNavigate()
   const { gameId: gameIdParam } = useParams({ from: "/party/manager/$gameId" })
   const { socket, isConnected } = useSocket()
-  const { gameId, status, updateManager, resetManager } = useManagerStore()
+  const { gameId, status, music, updateManager, resetManager } =
+    useManagerStore()
   const { setQuestionStates } = useQuestionStore()
   const { t } = useTranslation()
 
   useSocketConnection()
-  useAnswersMusic(status)
+  useAnswersMusic(status, music.answers)
+  useLobbyMusic(status, music.lobby)
 
   useEvent(EVENTS.GAME.STATUS, ({ name, data }) => {
     if (name in GAME_STATE_COMPONENTS_MANAGER) {
@@ -50,6 +53,7 @@ const ManagerGamePage = () => {
       inviteCode,
       settings,
       locked,
+      music: quizzMusic,
       status: reconnectStatus,
       players,
       currentQuestion,
@@ -59,6 +63,7 @@ const ManagerGamePage = () => {
         inviteCode,
         settings,
         locked,
+        music: quizzMusic,
         status: createStatus(reconnectStatus.name, reconnectStatus.data),
         players,
       })

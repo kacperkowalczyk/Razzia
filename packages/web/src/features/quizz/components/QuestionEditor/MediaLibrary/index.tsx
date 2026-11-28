@@ -3,6 +3,7 @@ import clsx from "clsx"
 import { X } from "lucide-react"
 import { Dialog } from "radix-ui"
 import { type DragEvent, useState } from "react"
+import { useFormContext } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import type { UploadedMedia } from "@razzia/common/types/game"
@@ -15,7 +16,10 @@ import MediaLibraryToolbar, {
   type MediaView,
 } from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary/MediaLibraryToolbar"
 import MediaRow from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary/MediaRow"
-import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
+import {
+  useQuizzEditor,
+  type QuizzFormValues,
+} from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useUploadMedia } from "@razzia/web/features/quizz/hooks/useUploadMedia"
 import {
   deleteMedia,
@@ -27,16 +31,21 @@ import { ApiError } from "@razzia/web/lib/api"
 interface Props {
   open: boolean
   onOpenChange: (_open: boolean) => void
+  onSelect?: (_media: UploadedMedia) => void
+  typeFilter?: UploadedMedia["type"]
 }
+
+const MUSIC_KEYS = ["lobby", "answers"] as const
 
 const hasFiles = (e: DragEvent) => e.dataTransfer.types.includes("Files")
 
-const MediaLibrary = ({ open, onOpenChange }: Props) => {
+const MediaLibrary = ({ open, onOpenChange, onSelect, typeFilter }: Props) => {
   const { questions, updateQuestion, currentIndex } = useQuizzEditor()
+  const { getValues, setValue } = useFormContext<QuizzFormValues>()
   const { data, isPending } = useQuery({ ...mediaListQuery(), enabled: open })
   const { upload, pendingCount } = useUploadMedia()
   const [search, setSearch] = useState("")
-  const [filter, setFilter] = useState<MediaFilter>("all")
+  const [filter, setFilter] = useState<MediaFilter>(typeFilter ?? "all")
   const [view, setView] = useState<MediaView>("grid")
   const [isDragging, setIsDragging] = useState(false)
   const queryClient = useQueryClient()
@@ -48,6 +57,11 @@ const MediaLibrary = ({ open, onOpenChange }: Props) => {
       questions.forEach((question, index) => {
         if (question.media?.url === item.url) {
           updateQuestion(index, { media: undefined })
+        }
+      })
+      MUSIC_KEYS.forEach((key) => {
+        if (getValues(`music.${key}`) === item.url) {
+          setValue(`music.${key}`, undefined, { shouldDirty: true })
         }
       })
       queryClient.invalidateQueries({ queryKey: mediaKeys.all })
@@ -67,6 +81,13 @@ const MediaLibrary = ({ open, onOpenChange }: Props) => {
   )
 
   const handleSelect = (item: UploadedMedia) => () => {
+    if (onSelect) {
+      onSelect(item)
+      onOpenChange(false)
+
+      return
+    }
+
     updateQuestion(currentIndex, { media: { type: item.type, url: item.url } })
     onOpenChange(false)
   }
@@ -130,6 +151,7 @@ const MediaLibrary = ({ open, onOpenChange }: Props) => {
             onSearchChange={setSearch}
             filter={filter}
             onFilterChange={setFilter}
+            showFilter={!typeFilter}
             view={view}
             onViewChange={setView}
             onUpload={upload}

@@ -133,6 +133,46 @@ describe("quizzValidator", () => {
   })
 })
 
+describe("quizz music", () => {
+  it("keeps quizzes without music valid", () => {
+    const result = quizzValidator.safeParse(quizz([choiceQuestion()]))
+
+    expect(result.success).toBe(true)
+    expect(result.data?.music).toBeUndefined()
+  })
+
+  it("accepts lobby and answers music urls", () => {
+    const music = {
+      lobby: "/media/lobby.mp3",
+      answers: "https://example.com/answers.mp3",
+    }
+    const result = quizzValidator.safeParse({
+      ...quizz([choiceQuestion()]),
+      music,
+    })
+
+    expect(result.data?.music).toEqual(music)
+  })
+
+  it("accepts a partial music config", () => {
+    expect(
+      quizzValidator.safeParse({
+        ...quizz([choiceQuestion()]),
+        music: { answers: "/media/answers.mp3" },
+      }).success,
+    ).toBe(true)
+  })
+
+  it.each([{ lobby: 42 }, { answers: true }, { lobby: "lobby.mp3" }])(
+    "rejects invalid music %o",
+    (music) => {
+      expect(issues({ ...quizz([choiceQuestion()]), music })).toContain(
+        "errors:quizz.invalidMediaUrl",
+      )
+    },
+  )
+})
+
 describe("questionMediaValidator", () => {
   it.each(["/media/picture.png", "https://example.com/picture.png"])(
     "accepts %s",

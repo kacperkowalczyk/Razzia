@@ -34,6 +34,7 @@ interface Props {
   onSearchChange: (_search: string) => void
   filter: MediaFilter
   onFilterChange: (_filter: MediaFilter) => void
+  showFilter?: boolean
   view: MediaView
   onViewChange: (_view: MediaView) => void
   onUpload: (_files: File[]) => void
@@ -44,6 +45,7 @@ const MediaLibraryToolbar = ({
   onSearchChange,
   filter,
   onFilterChange,
+  showFilter = true,
   view,
   onViewChange,
   onUpload,
@@ -76,21 +78,23 @@ const MediaLibraryToolbar = ({
         />
       </div>
 
-      <Select value={filter} onValueChange={handleFilterChange}>
-        <SelectTrigger
-          aria-label={t("quizz:media.filterByType")}
-          className="h-10 w-40"
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {FILTERS.map(({ value, labelKey }) => (
-            <SelectItem key={value} value={value}>
-              {t(labelKey)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      {showFilter && (
+        <Select value={filter} onValueChange={handleFilterChange}>
+          <SelectTrigger
+            aria-label={t("quizz:media.filterByType")}
+            className="h-10 w-40"
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {FILTERS.map(({ value, labelKey }) => (
+              <SelectItem key={value} value={value}>
+                {t(labelKey)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
 
       <ToggleGroup
         iconOnly

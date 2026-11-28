@@ -103,5 +103,16 @@
   },
   "addAnswer": "Aggiungi risposta",
   "removeAnswer": "Rimuovi risposta",
-  "markCorrect": "Segna {{label}} come corretta"
+  "markCorrect": "Segna {{label}} come corretta",
+  "music": {
+    "title": "Musica",
+    "dialogTitle": "Musica del quiz",
+    "lobby": "Musica della sala d'attesa",
+    "lobbyHint": "Riprodotta in loop sullo schermo principale mentre i giocatori entrano, fino all'inizio della partita. Lascia vuoto per il silenzio.",
+    "answers": "Musica delle risposte",
+    "answersHint": "Riprodotta in loop sullo schermo principale mentre i giocatori rispondono. Lascia vuoto per usare la traccia predefinita.",
+    "none": "Nessuna musica",
+    "defaultTrack": "Traccia predefinita",
+    "remove": "Rimuovi musica"
+  }
 }

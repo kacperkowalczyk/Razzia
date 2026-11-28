@@ -103,5 +103,16 @@
   },
   "addAnswer": "回答を追加",
   "removeAnswer": "回答を削除",
-  "markCorrect": "{{label}} を正解にする"
+  "markCorrect": "{{label}} を正解にする",
+  "music": {
+    "title": "音楽",
+    "dialogTitle": "クイズの音楽",
+    "lobby": "ロビー音楽",
+    "lobbyHint": "ゲーム開始まで、プレイヤーの参加中にホスト画面でループ再生されます。空欄にすると無音になります。",
+    "answers": "回答中の音楽",
+    "answersHint": "プレイヤーの回答中にホスト画面でループ再生されます。空欄にするとデフォルトの曲が使われます。",
+    "none": "音楽なし",
+    "defaultTrack": "デフォルトの曲",
+    "remove": "音楽を削除"
+  }
 }

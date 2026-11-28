@@ -16,6 +16,7 @@ import {
 import type {
   Question,
   QuizzMode,
+  QuizzMusic,
   QuizzWithId,
 } from "@razzia/common/types/game"
 import { QUESTION_TYPES, QUIZZ_MODES } from "@razzia/common/constants"
@@ -27,6 +28,7 @@ import {
 export interface QuizzFormValues {
   gameMode: QuizzMode
   subject: string
+  music?: QuizzMusic
   questions: Question[]
 }
 
@@ -76,6 +78,7 @@ export const QuizzEditorProvider = ({
     defaultValues: {
       gameMode: initialData?.gameMode ?? QUIZZ_MODES.QUIZ,
       subject: initialData?.subject ?? "Untitled Quizz",
+      music: initialData?.music,
       questions: initialData ? initialData.questions : [defaultQuestion()],
     },
   })

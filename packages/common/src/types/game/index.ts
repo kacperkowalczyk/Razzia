@@ -79,9 +79,15 @@ export interface Question {
   options?: QuestionOptions
 }
 
+export interface QuizzMusic {
+  lobby?: string
+  answers?: string
+}
+
 export interface Quizz {
   gameMode: QuizzMode
   subject: string
+  music?: QuizzMusic
   questions: Question[]
 }
 

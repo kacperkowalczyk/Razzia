@@ -4,6 +4,7 @@ import type {
   Player,
   Quizz,
   QuizzMode,
+  QuizzMusic,
 } from "@razzia/common/types/game"
 import type { Server, Socket } from "@razzia/common/types/game/socket"
 import { createDefaultGameSettings, EVENTS } from "@razzia/common/constants"
@@ -30,6 +31,7 @@ class Game {
   readonly gameId: string
   readonly inviteCode: string
   readonly gameMode: QuizzMode
+  readonly music: QuizzMusic
 
   private _settings: GameSettings = createDefaultGameSettings()
   private _locked = false
@@ -63,6 +65,7 @@ class Game {
     this.gameId = uuid()
     this.inviteCode = createInviteCode()
     this.gameMode = quizz.gameMode
+    this.music = quizz.music ?? {}
     this._manager = {
       id: "",
       clientId: managerClientId,
@@ -267,6 +270,7 @@ class Game {
       inviteCode: this.inviteCode,
       settings: this._settings,
       locked: this._locked,
+      music: this.music,
       currentQuestion: this.round.getReconnectInfo(),
       status,
       players: this.playerManager.getAll(),

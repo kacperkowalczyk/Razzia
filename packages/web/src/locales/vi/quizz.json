@@ -103,5 +103,16 @@
   },
   "addAnswer": "Thêm câu trả lời",
   "removeAnswer": "Xóa câu trả lời",
-  "markCorrect": "Đánh dấu {{label}} là đúng"
+  "markCorrect": "Đánh dấu {{label}} là đúng",
+  "music": {
+    "title": "Nhạc",
+    "dialogTitle": "Nhạc của quiz",
+    "lobby": "Nhạc phòng chờ",
+    "lobbyHint": "Phát lặp trên màn hình chủ trò trong lúc người chơi tham gia, cho đến khi trò chơi bắt đầu. Để trống nếu không muốn có nhạc.",
+    "answers": "Nhạc khi trả lời",
+    "answersHint": "Phát lặp trên màn hình chủ trò trong lúc người chơi trả lời. Để trống để dùng bản nhạc mặc định.",
+    "none": "Không có nhạc",
+    "defaultTrack": "Bản nhạc mặc định",
+    "remove": "Gỡ nhạc"
+  }
 }

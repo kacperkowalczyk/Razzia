@@ -15,6 +15,7 @@ import {
   quizzKeys,
   updateQuizz,
 } from "@razzia/web/features/manager/queries"
+import QuizzMusicSettings from "@razzia/web/features/quizz/components/QuizzMusicSettings"
 import {
   useQuizzEditor,
   type QuizzFormValues,
@@ -128,6 +129,8 @@ const QuizzEditorHeader = () => {
             />
           )}
         />
+
+        <QuizzMusicSettings />
       </div>
 
       <div className="flex gap-2">

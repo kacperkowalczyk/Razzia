@@ -103,5 +103,16 @@
   },
   "addAnswer": "Cevap ekle",
   "removeAnswer": "Cevabı kaldır",
-  "markCorrect": "{{label}} seçeneğini doğru olarak işaretle"
+  "markCorrect": "{{label}} seçeneğini doğru olarak işaretle",
+  "music": {
+    "title": "Müzik",
+    "dialogTitle": "Quiz müziği",
+    "lobby": "Lobi müziği",
+    "lobbyHint": "Oyun başlayana kadar oyuncular katılırken sunucu ekranında döngüde çalar. Sessizlik için boş bırakın.",
+    "answers": "Cevap müziği",
+    "answersHint": "Oyuncular cevap verirken sunucu ekranında döngüde çalar. Varsayılan parçayı kullanmak için boş bırakın.",
+    "none": "Müzik yok",
+    "defaultTrack": "Varsayılan parça",
+    "remove": "Müziği kaldır"
+  }
 }

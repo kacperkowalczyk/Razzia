@@ -1,5 +1,9 @@
 import { create } from "zustand"
-import type { GameSettings, Player } from "@razzia/common/types/game"
+import type {
+  GameSettings,
+  Player,
+  QuizzMusic,
+} from "@razzia/common/types/game"
 import type { StatusDataMap } from "@razzia/common/types/game/status"
 import type { Status } from "@razzia/web/features/game/utils/createStatus"
 import { createDefaultGameSettings } from "@razzia/common/constants"
@@ -9,6 +13,7 @@ interface ManagerState<T> {
   inviteCode: string | null
   settings: GameSettings
   locked: boolean
+  music: QuizzMusic
   status: Status<T> | null
   players: Player[]
 }
@@ -23,6 +28,7 @@ const initialState: ManagerState<StatusDataMap> = {
   inviteCode: null,
   settings: createDefaultGameSettings(),
   locked: false,
+  music: {},
   status: null,
   players: [],
 }

@@ -103,5 +103,16 @@
   },
   "addAnswer": "Dodaj odpowiedź",
   "removeAnswer": "Usuń odpowiedź",
-  "markCorrect": "Oznacz {{label}} jako poprawną"
+  "markCorrect": "Oznacz {{label}} jako poprawną",
+  "music": {
+    "title": "Muzyka",
+    "dialogTitle": "Muzyka quizu",
+    "lobby": "Muzyka w poczekalni",
+    "lobbyHint": "Odtwarzana w pętli na ekranie prowadzącego, gdy gracze dołączają, aż do rozpoczęcia gry. Zostaw puste, aby była cisza.",
+    "answers": "Muzyka podczas odpowiedzi",
+    "answersHint": "Odtwarzana w pętli na ekranie prowadzącego, gdy gracze odpowiadają. Zostaw puste, aby użyć domyślnego utworu.",
+    "none": "Brak muzyki",
+    "defaultTrack": "Domyślny utwór",
+    "remove": "Usuń muzykę"
+  }
 }

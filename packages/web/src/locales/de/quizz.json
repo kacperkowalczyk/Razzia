@@ -103,5 +103,16 @@
   },
   "addAnswer": "Antwort hinzufügen",
   "removeAnswer": "Antwort entfernen",
-  "markCorrect": "{{label}} als richtig markieren"
+  "markCorrect": "{{label}} als richtig markieren",
+  "music": {
+    "title": "Musik",
+    "dialogTitle": "Quiz-Musik",
+    "lobby": "Lobby-Musik",
+    "lobbyHint": "Läuft in Schleife auf dem Hauptbildschirm, während Spieler beitreten, bis das Spiel startet. Leer lassen für Stille.",
+    "answers": "Antwortmusik",
+    "answersHint": "Läuft in Schleife auf dem Hauptbildschirm, während die Spieler antworten. Leer lassen, um den Standardtitel zu verwenden.",
+    "none": "Keine Musik",
+    "defaultTrack": "Standardtitel",
+    "remove": "Musik entfernen"
+  }
 }
