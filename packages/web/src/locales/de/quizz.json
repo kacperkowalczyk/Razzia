@@ -50,7 +50,9 @@
         "step": "Schrittweite",
         "stepHint": "Genauigkeit des Schiebereglers und der erwarteten Antwort",
         "margin": "Toleranz",
-        "marginHint": "Antworten innerhalb dieses Abstands zur richtigen Antwort bringen 100 % (exakt) bis 50 %. Außerhalb gibt es keine Punkte."
+        "marginHint": "Antworten innerhalb dieses Abstands zur richtigen Antwort bringen 100 % (exakt) bis 50 %. Außerhalb gibt es keine Punkte.",
+        "hideSolution": "Richtige Antwort ausblenden",
+        "hideSolutionHint": "Der Hauptbildschirm zeigt nur, wie viele Spieler nah dran waren, nicht den richtigen Wert. Punkte werden trotzdem vergeben."
       }
     },
     "deleteQuestion": "Frage löschen",

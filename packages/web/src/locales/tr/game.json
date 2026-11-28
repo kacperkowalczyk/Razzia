@@ -59,6 +59,7 @@
   "waitingForPlayers": "Oyuncular bekleniyor",
   "wrong": "Maalesef yanlış",
   "estimation": {
+    "closeEnough": "oyuncu yeterince yakın",
     "yourAnswer": "Cevabınız",
     "rangeHint": "{{min}} ile {{max}} arasında"
   },

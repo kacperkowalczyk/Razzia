@@ -50,7 +50,9 @@
         "step": "Adım",
         "stepHint": "Kaydırıcının ve beklenen cevabın hassasiyeti",
         "margin": "Tolerans",
-        "marginHint": "Doğru cevaba bu mesafedeki cevaplar %100'den (tam) %50'ye kadar puan alır. Tolerans dışındaki cevaplar puan almaz."
+        "marginHint": "Doğru cevaba bu mesafedeki cevaplar %100'den (tam) %50'ye kadar puan alır. Tolerans dışındaki cevaplar puan almaz.",
+        "hideSolution": "Doğru cevabı gizle",
+        "hideSolutionHint": "Ana ekran doğru değeri değil, yalnızca kaç oyuncunun yaklaştığını gösterir. Puanlar yine verilir."
       }
     },
     "deleteQuestion": "Soruyu sil",

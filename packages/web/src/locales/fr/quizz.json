@@ -50,7 +50,9 @@
         "step": "Pas",
         "stepHint": "Précision du curseur et de la réponse attendue",
         "margin": "Marge",
-        "marginHint": "Les réponses à cette distance de la bonne réponse rapportent de 100 % (exacte) à 50 %. Au-delà, elles ne rapportent rien."
+        "marginHint": "Les réponses à cette distance de la bonne réponse rapportent de 100 % (exacte) à 50 %. Au-delà, elles ne rapportent rien.",
+        "hideSolution": "Masquer la bonne réponse",
+        "hideSolutionHint": "L'écran principal affiche seulement combien de joueurs étaient proches, pas la valeur correcte. Les points sont quand même attribués."
       }
     },
     "deleteQuestion": "Supprimer la question",

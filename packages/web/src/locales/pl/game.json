@@ -59,6 +59,7 @@
   "waitingForPlayers": "Czekamy na graczy",
   "wrong": "Niestety",
   "estimation": {
+    "closeEnough": "graczy wystarczająco blisko",
     "yourAnswer": "Twoja odpowiedź",
     "rangeHint": "Od {{min}} do {{max}}"
   },

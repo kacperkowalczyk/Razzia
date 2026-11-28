@@ -50,7 +50,9 @@
         "step": "Krok",
         "stepHint": "Dokładność suwaka i oczekiwanej odpowiedzi",
         "margin": "Margines",
-        "marginHint": "Odpowiedzi mieszczące się w tej odległości od poprawnej dostają od 100% (dokładne trafienie) do 50% punktów. Odpowiedzi poza marginesem nie dostają nic."
+        "marginHint": "Odpowiedzi mieszczące się w tej odległości od poprawnej dostają od 100% (dokładne trafienie) do 50% punktów. Odpowiedzi poza marginesem nie dostają nic.",
+        "hideSolution": "Ukryj poprawną odpowiedź",
+        "hideSolutionHint": "Główny ekran pokazuje tylko, ilu graczy było blisko, bez poprawnej wartości. Punkty są przyznawane normalnie."
       }
     },
     "deleteQuestion": "Usuń pytanie",

@@ -59,6 +59,7 @@
   "waitingForPlayers": "Esperando jugadores",
   "wrong": "Mala suerte",
   "estimation": {
+    "closeEnough": "jugadores lo bastante cerca",
     "yourAnswer": "Tu respuesta",
     "rangeHint": "Entre {{min}} y {{max}}"
   },

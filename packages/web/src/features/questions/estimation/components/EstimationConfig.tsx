@@ -1,4 +1,4 @@
-import { Crosshair, Footprints, SlidersHorizontal } from "lucide-react"
+import { Crosshair, EyeOff, Footprints, SlidersHorizontal } from "lucide-react"
 import { useEffect } from "react"
 import { useFormContext } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@razzia/web/components/Select"
+import Switch from "@razzia/web/components/Switch"
 import { getEstimationOptions } from "@razzia/web/features/questions/estimation/utils"
 import BaseConfig from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/BaseConfig"
 import ConfigField from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField"
@@ -47,6 +48,10 @@ const EstimationConfig = () => {
 
   const handleInputModeChange = (inputMode: EstimationInputMode) => {
     updateQuestion(currentIndex, { options: { ...options, inputMode } })
+  }
+
+  const handleToggleHideSolution = (hideSolution: boolean) => {
+    updateQuestion(currentIndex, { options: { ...options, hideSolution } })
   }
 
   return (
@@ -108,6 +113,27 @@ const EstimationConfig = () => {
             />
             <ConfigField.Description>
               {t("quizz:question.config.estimation.marginHint")}
+            </ConfigField.Description>
+          </ConfigField>
+        )}
+
+        {gameMode !== QUIZZ_MODES.SURVEY && (
+          <ConfigField>
+            <ConfigField.Label
+              icon={<EyeOff className="size-4" />}
+              label={t("quizz:question.config.estimation.hideSolution")}
+              action={
+                <Switch
+                  aria-label={t(
+                    "quizz:question.config.estimation.hideSolution",
+                  )}
+                  checked={options.hideSolution ?? false}
+                  onCheckedChange={handleToggleHideSolution}
+                />
+              }
+            />
+            <ConfigField.Description>
+              {t("quizz:question.config.estimation.hideSolutionHint")}
             </ConfigField.Description>
           </ConfigField>
         )}

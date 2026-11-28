@@ -62,6 +62,7 @@
   "waitingForPlayers": "Waiting for players",
   "wrong": "Too bad",
   "estimation": {
+    "closeEnough": "players close enough",
     "yourAnswer": "Your answer",
     "rangeHint": "Between {{min}} and {{max}}"
   },

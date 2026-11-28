@@ -1,5 +1,6 @@
 import clsx from "clsx"
 import { Check, Users } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import type { ResponsesComponentProps } from "@razzia/web/features/questions/types"
 import { estimationAccuracy } from "@razzia/common/questions/estimation"
 import {
@@ -20,6 +21,7 @@ const clampBadge = (ratio: number) =>
 const EstimationResponses = ({
   data: { responses, solutions, options },
 }: ResponsesComponentProps) => {
+  const { t } = useTranslation()
   const estimation = getEstimationOptions(options)
   const { min, max, margin } = estimation
   const solution = solutions?.at(0)
@@ -40,6 +42,22 @@ const EstimationResponses = ({
         : acc,
     0,
   )
+
+  if (estimation.hideSolution) {
+    return (
+      <div className="mx-auto mt-8 flex w-full max-w-4xl justify-center px-4">
+        <div className="flex flex-col items-center rounded-xl bg-white px-6 py-3 shadow-lg">
+          <span className="flex items-center gap-2 text-4xl font-bold text-correct">
+            <Users className="size-8 stroke-3" />
+            {inRangeCount}
+          </span>
+          <span className="text-sm font-bold text-muted-foreground">
+            {t("game:estimation.closeEnough")}
+          </span>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="mx-auto mt-8 w-full max-w-4xl px-4">

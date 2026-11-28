@@ -50,7 +50,9 @@
         "step": "Paso",
         "stepHint": "Precisión del deslizador y de la respuesta esperada",
         "margin": "Margen",
-        "marginHint": "Las respuestas dentro de esta distancia de la respuesta correcta obtienen del 100 % (exacta) al 50 %. Fuera de ella no obtienen nada."
+        "marginHint": "Las respuestas dentro de esta distancia de la respuesta correcta obtienen del 100 % (exacta) al 50 %. Fuera de ella no obtienen nada.",
+        "hideSolution": "Ocultar respuesta correcta",
+        "hideSolutionHint": "La pantalla principal solo muestra cuántos jugadores se acercaron, no el valor correcto. Los puntos se otorgan igualmente."
       }
     },
     "deleteQuestion": "Eliminar pregunta",

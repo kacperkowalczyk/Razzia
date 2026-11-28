@@ -59,6 +59,7 @@
   "waitingForPlayers": "プレイヤーを待っています",
   "wrong": "残念！",
   "estimation": {
+    "closeEnough": "人が十分に近い回答",
     "yourAnswer": "あなたの回答",
     "rangeHint": "{{min}} から {{max}} の間"
   },

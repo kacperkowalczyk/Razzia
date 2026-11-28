@@ -26,6 +26,7 @@ export interface EstimationQuestionOptions {
   max: number
   step: number
   margin: number
+  hideSolution?: boolean
 }
 
 export type QuestionOptions = MultiQuestionOptions | EstimationQuestionOptions

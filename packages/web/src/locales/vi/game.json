@@ -60,6 +60,7 @@
   "waitingForPlayers": "Đang chờ người chơi",
   "wrong": "Sai rồi",
   "estimation": {
+    "closeEnough": "người chơi đủ gần",
     "yourAnswer": "Câu trả lời của bạn",
     "rangeHint": "Từ {{min}} đến {{max}}"
   },
